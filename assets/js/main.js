@@ -42,6 +42,16 @@ window.toggleRepSnackTheme = function() {
       // Ignore security errors in restricted/file environments
     }
 
+    try {
+      let metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+      if (!metaColorScheme) {
+        metaColorScheme = document.createElement('meta');
+        metaColorScheme.name = 'color-scheme';
+        document.head.appendChild(metaColorScheme);
+      }
+      metaColorScheme.content = nextTheme;
+    } catch (e) {}
+
     const btns = document.querySelectorAll('.theme-toggle-btn');
     btns.forEach(btn => {
       btn.setAttribute('aria-label', nextTheme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
@@ -74,6 +84,13 @@ const initRepSnack = () => {
   const toggleMobileNav = (open) => {
     if (navOverlay) {
       navOverlay.classList.toggle('open', open);
+      if (open) {
+        navOverlay.removeAttribute('aria-hidden');
+        mobileBtn?.setAttribute('aria-expanded', 'true');
+      } else {
+        navOverlay.setAttribute('aria-hidden', 'true');
+        mobileBtn?.setAttribute('aria-expanded', 'false');
+      }
       document.body.style.overflow = open ? 'hidden' : '';
     }
   };
@@ -85,6 +102,13 @@ const initRepSnack = () => {
   });
   mobileLinks.forEach(link => {
     link.addEventListener('click', () => toggleMobileNav(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navOverlay?.classList.contains('open')) {
+      toggleMobileNav(false);
+      mobileBtn?.focus();
+    }
   });
 
   // 3. Interactive Glucose Response Curve Toggle
@@ -168,14 +192,17 @@ const initRepSnack = () => {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
       try {
         if (!localStorage.getItem('theme')) {
+          let meta = document.querySelector('meta[name="color-scheme"]');
           if (e.matches) {
             document.documentElement.setAttribute('data-theme', 'dark');
             document.documentElement.classList.add('dark');
             if (document.body) document.body.classList.add('dark');
+            if (meta) meta.content = 'dark';
           } else {
             document.documentElement.removeAttribute('data-theme');
             document.documentElement.classList.remove('dark');
             if (document.body) document.body.classList.remove('dark');
+            if (meta) meta.content = 'light';
           }
         }
       } catch (err) {}

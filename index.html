@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <title>RepSnack — Undo 9 Hours of Sitting | 40-Second Desk Movement Coach</title>
   <meta name="description" content="The hands-free movement coach for desk workers. 40 seconds an hour to beat brain fog, flatten glucose spikes, and bank 80 reps a day in your work clothes with zero sweat.">
   <meta name="keywords" content="RepSnack, exercise snacks, desk workout, hourly squats, AirPods motion rep counter, sitting disease, Gao et al 2024, glucose spikes sitting, Apple Watch rep counter">
@@ -72,6 +73,11 @@
 
         try {
           localStorage.setItem('theme', nextTheme);
+        } catch (e) {}
+
+        try {
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = nextTheme;
         } catch (e) {}
 
         var btns = document.querySelectorAll('.theme-toggle-btn');
@@ -215,7 +221,7 @@
             <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
           </button>
           <a href="https://apps.apple.com/us/app/repsnack/id6797024053" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Get RepSnack</a>
-          <button class="mobile-menu-btn" aria-label="Open Navigation Menu">
+          <button class="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
           </button>
         </div>
@@ -225,7 +231,7 @@
 
   <!-- Mobile Navigation Overlay -->
   <div class="mobile-nav-overlay" aria-hidden="true">
-    <div class="mobile-nav-drawer">
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <div class="brand-logo">
           <img src="assets/images/RepSnack_Icon_FullSquat_Light_1024.png" alt="RepSnack App Icon" class="brand-icon-light" width="32" height="32">
@@ -359,7 +365,7 @@
 
           <!-- SVG Chart -->
           <div class="glucose-svg-container">
-            <svg class="glucose-svg" viewBox="0 0 800 240" preserveAspectRatio="none">
+            <svg class="glucose-svg" viewBox="0 0 800 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Simulated glycemic response comparing uninterrupted sitting vs. 10 hourly squats (Gao et al., 2024)">
               <defs>
                 <linearGradient id="coralGradient" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#E8917A" stop-opacity="0.5"/>
@@ -447,7 +453,7 @@
           <!-- Air Squats -->
           <div class="exercise-card">
             <div class="exercise-media-frame">
-              <img src="assets/images/exercises/AirSquat_WithArc.gif" alt="Air Squat Animation" loading="lazy">
+              <img src="assets/images/exercises/AirSquat_WithArc.gif" alt="Air Squat Animation" width="220" height="220" loading="lazy">
             </div>
             <h3 class="exercise-name">Air Squats</h3>
             <div class="exercise-target">Lower Body Reset · 40 Seconds</div>
@@ -462,7 +468,7 @@
           <!-- Calf Raises -->
           <div class="exercise-card">
             <div class="exercise-media-frame">
-              <img src="assets/images/exercises/CalfRaise_WithArc.gif" alt="Calf Raise Animation" loading="lazy">
+              <img src="assets/images/exercises/CalfRaise_WithArc.gif" alt="Calf Raise Animation" width="220" height="220" loading="lazy">
             </div>
             <h3 class="exercise-name">Calf Raises</h3>
             <div class="exercise-target">Silent Soleus Pump · Invisible on Zoom Calls</div>
@@ -477,7 +483,7 @@
           <!-- Incline Push-Ups -->
           <div class="exercise-card">
             <div class="exercise-media-frame">
-              <img src="assets/images/exercises/InclinePushUp_WithArc.gif" alt="Incline Push-Up Animation" loading="lazy">
+              <img src="assets/images/exercises/InclinePushUp_WithArc.gif" alt="Incline Push-Up Animation" width="220" height="220" loading="lazy">
             </div>
             <h3 class="exercise-name">Incline Push-Ups</h3>
             <div class="exercise-target">Upper Body Posture Reset · Hands Stay Clean</div>
@@ -492,7 +498,7 @@
           <!-- Standing Marches -->
           <div class="exercise-card">
             <div class="exercise-media-frame">
-              <img src="assets/images/exercises/StandingMarch_WithArc.gif" alt="Standing March Animation" loading="lazy">
+              <img src="assets/images/exercises/StandingMarch_WithArc.gif" alt="Standing March Animation" width="220" height="220" loading="lazy">
             </div>
             <h3 class="exercise-name">Standing Marches</h3>
             <div class="exercise-target">Decompress Tight Hips · Quiet Circulation</div>
